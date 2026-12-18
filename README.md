@@ -23,6 +23,9 @@
 ├── run_web.bat / run_web.sh           # 一键启动 Web 原型
 ├── run_api.bat / run_api.sh           # 一键启动 REST 接口
 ├── check.bat  / check.sh              # 一键自检（冒烟 + 指标门禁）
+├── 启动网页版.bat                       # 中文文件名版本：双击启动 Web 界面
+├── 启动接口服务.bat                     # 中文文件名版本：双击启动 REST 接口
+├── 运行自检.bat                         # 中文文件名版本：双击自检（首次会自动安装依赖）
 ├── requirements-serve.txt             # 推理服务最小依赖（约 100 MB，不含 PyTorch）
 ├── requirements.txt                   # 训练/评估完整依赖（含 PyTorch，2 GB+）
 ├── requirements-lock.txt              # 实测通过的具体版本（完全复现用）
@@ -83,6 +86,16 @@ bash run_web.sh      # 启动 Web 原型
 **自检（推荐先跑一次）**：Windows 双击 `check.bat`，macOS/Linux 执行 `bash check.sh`。两段输出 `smoke OK：13/13` 与 `"gate": "PASS"` 即环境正常。
 
 **接口方式**：`run_api.bat` / `bash run_api.sh`，打开 <http://127.0.0.1:8000/docs> 可直接上传图片。
+
+**中文文件名脚本（与上面完全等价，适合不熟悉命令行的场景）**
+
+| 双击文件 | 作用 |
+|---|---|
+| `启动网页版.bat` | 启动 Web 界面，浏览器访问 <http://localhost:8501> |
+| `启动接口服务.bat` | 启动 REST 接口，文档页 <http://127.0.0.1:8000/docs> |
+| `运行自检.bat` | 三步自检：依赖导入 → 13 类冒烟 → 520 张测试集门禁 |
+
+三个脚本都**自带首次安装逻辑**：检测到没有 `.venv` 时会先自动调用 `install.bat`（约 100 MB，需联网，一次即可），装完后直接进入对应功能，不需要先手动装依赖。实测在同一台机器上从零开始（删除 `.venv` 后双击 `运行自检.bat`）→ 自动安装 → 输出 `Top-1 0.9038`、`Top-3 0.9808`、`"gate": "PASS"`。
 
 ### 4.2 环境要求
 
