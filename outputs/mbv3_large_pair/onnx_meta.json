@@ -1,0 +1,25 @@
+{
+  "onnx_path": "models/model.onnx",
+  "size_mb": 16.09,
+  "arch": "mbv3_large",
+  "input_size": 160,
+  "num_classes": 13,
+  "classes": [
+    "党参",
+    "浙贝母",
+    "甘草",
+    "白术",
+    "白芍",
+    "苍术",
+    "茯苓",
+    "赤芍",
+    "郁金",
+    "麦冬",
+    "黄柏",
+    "黄精",
+    "黄芩"
+  ],
+  "max_abs_diff_torch_vs_onnx": 1e-06,
+  "latency_ms_cpu_batch1": 4.79,
+  "opset": 13
+}

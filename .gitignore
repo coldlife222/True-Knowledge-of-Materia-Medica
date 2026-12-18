@@ -1,0 +1,26 @@
+# ==== 不提交的内容 ====
+# 1) Word / PDF / PPT 申报材料：只走邮件提交，不进代码仓库
+*.docx
+*.doc
+*.pdf
+*.pptx
+*.ppt
+
+# 2) 训练权重与日志（体积大；仓库自带已导出的 ONNX 模型，克隆后可直接推理）
+outputs/*/*.pt
+outputs/*/logs/
+
+# 3) Python 运行环境与缓存
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# 4) 系统文件
+.DS_Store
+Thumbs.db
+
+# 说明：data/herb13（13 类 1820 张，约 37 MB）随仓库提供，
+# 目的是 clone 后无需下载数据集即可直接运行 check 自检与指标门禁。

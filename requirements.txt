@@ -1,0 +1,18 @@
+# 本草识真 —— 完整训练/评估/服务依赖（Python >= 3.10）
+# 只做推理演示不需要本文件，用 requirements-serve.txt 即可（不装 PyTorch，体积从 2 GB+ 降到约 100 MB）
+# 版本组合已在 Python 3.12 / 3.13 实测
+numpy>=1.24
+torch>=2.2
+torchvision>=0.17
+pillow>=10.0
+opencv-python-headless>=4.8
+pandas>=2.0
+matplotlib>=3.7
+pyyaml>=6.0
+onnx>=1.15
+onnxruntime>=1.19
+streamlit>=1.30
+fastapi>=0.110
+pydantic>=2.5
+uvicorn>=0.27
+python-multipart>=0.0.9

@@ -1,0 +1,47 @@
+{
+  "arch": "mbv3_large",
+  "input_size": 160,
+  "num_classes": 13,
+  "classes": [
+    "党参",
+    "浙贝母",
+    "甘草",
+    "白术",
+    "白芍",
+    "苍术",
+    "茯苓",
+    "赤芍",
+    "郁金",
+    "麦冬",
+    "黄柏",
+    "黄精",
+    "黄芩"
+  ],
+  "temperature_T": 0.7114,
+  "reject_tau": 0.815,
+  "target_selective_acc": 0.95,
+  "val": {
+    "top1_raw": 0.8769,
+    "top1_cal": 0.8769,
+    "ece_raw": 0.1186,
+    "ece_cal": 0.0567,
+    "coverage": 0.7333,
+    "selective_acc": 0.951
+  },
+  "test": {
+    "n": 520,
+    "top1": 0.9096,
+    "top3": 0.9769,
+    "macro_f1": 0.9091,
+    "macro_precision": 0.9115,
+    "macro_recall": 0.9096,
+    "ece_raw": 0.1238,
+    "ece_cal": 0.0318,
+    "coverage": 0.8,
+    "reject_rate": 0.2,
+    "selective_acc": 0.976,
+    "latency_ms_cpu_pytorch": 9.92,
+    "params_m": 4.22,
+    "ckpt_size_mb": 16.27
+  }
+}

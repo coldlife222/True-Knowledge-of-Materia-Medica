@@ -1,0 +1,12 @@
+# 推理/服务最小依赖（不含 PyTorch，约 100 MB）
+# 兼容 Python 3.9–3.13：numpy>=1.24 与 onnxruntime>=1.19 搭配，Python 3.13 会自动装 numpy 2.x
+numpy>=1.24
+pillow>=10.0
+opencv-python-headless>=4.8
+onnxruntime>=1.19
+fastapi>=0.110
+pydantic>=2.5
+uvicorn>=0.27
+python-multipart>=0.0.9
+# 前端（可选：部署 Web 演示时安装）
+streamlit>=1.30

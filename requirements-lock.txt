@@ -1,0 +1,13 @@
+# 实测通过的版本组合（Python 3.13.16 / Windows 11，2026-12-18 本地复现）
+# 用途：需要完全一致的复现环境时使用
+#   pip install -r requirements-lock.txt
+# 说明：仓库模型为已导出的 ONNX，锁定这些版本即可直接推理，无需 PyTorch
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless==5.1.0
+onnxruntime==1.32.0
+fastapi==0.168.3
+pydantic==2.14.4
+uvicorn==0.58.0
+python-multipart==0.0.36
+streamlit==1.68.0
