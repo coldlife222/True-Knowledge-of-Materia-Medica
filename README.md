@@ -102,7 +102,7 @@ bash run_web.sh      # 启动 Web 原型
 | 项目 | 要求 | 说明 |
 |---|---|---|
 | Python | 3.10–3.13（实测 3.13.16） | 3.13 会自动装 numpy 2.x，本仓库已放宽版本约束 |
-| 算力 | 2 核 CPU、2 GB 内存 | 无需 GPU，CPU 单张推理约 3–5 ms |
+| 算力 | 2 核 CPU、2 GB 内存 | 无需 GPU，CPU 单张推理约 3–6 ms |
 | 依赖体积 | 约 100 MB（`requirements-serve.txt`，不含 PyTorch） | 训练依赖另见 `requirements.txt`（2 GB+，仅改模型时需要） |
 | 网络 | 仅安装依赖时需要 | 装完可离线运行 |
 | 需要完全复现版本 | `pip install -r requirements-lock.txt` | 锁定 numpy 2.5.5 / onnxruntime 1.32.0 等实测版本 |
