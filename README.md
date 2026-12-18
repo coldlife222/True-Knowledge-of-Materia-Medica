@@ -31,7 +31,7 @@
 ├── requirements-lock.txt              # 实测通过的具体版本（完全复现用）
 ├── configs/                  # 4 份训练配置：mbv3_large_pair（主模型）/ mbv3_large_ce / resnet18 / shufflenet_v2
 ├── tools/build_subset.py     # 从完整数据集压缩包抽取 13 类子集（--zip --out --n_train 100 --n_test 40 --seed 42）
-├── data/herb13/              # 13 类子集：train(每类100张) / test(每类40张)，共 1 820 张，约 37 MB
+├── data/herb13/              # 13 类子集：train(每类100张) / test(每类40张)，共 1 820 张，约 33 MB
 ├── src/
 │   ├── dataset.py            # 数据索引、分层划分、增强
 │   ├── model.py              # 主干网络（含 dropout/分类头）
@@ -60,7 +60,7 @@
 ## 3. 数据来源与许可
 
 - **数据集**：Kaggle `yihengyan111/chinese-herbal-medicine`（*Chinese Herbal Medicine*），**163 类、266 767 张**，许可 **Apache-2.0**，仅用于非商业研究与教学。数据不含个人信息。
-- **子集**：因院赛周期与 2 核 CPU 算力，按固定种子（42）抽取 **13 类**（白术、苍术、白芍、赤芍、浙贝母、麦冬、郁金、茯苓、甘草、党参、黄精、黄芩、黄柏），每类 100 张训练图像（分层 85 训练 / 15 验证）＋40 张测试图像，共 **1 105 / 195 / 520 = 1 820 张**。下载完整数据后重跑 `tools/build_subset.py` 即可复现子集，也可改参数扩充类别。
+- **子集**：因院赛周期与 2 核 CPU 算力，按固定种子（42）抽取 **13 类**（白术、苍术、白芍、赤芍、浙贝母、麦冬、郁金、茯苓、甘草、党参、黄精、黄芩、黄柏），每类 100 张训练图像＋40 张测试图像，共 **1 820 张（约 33 MB）**。磁盘上只有 `train/`（每类 100 张，共 1 300 张）与 `test/`（每类 40 张，共 520 张）两个目录；训练时由 `src/dataset.py` 按 seed 42 从 `train/` 分层切出 **1 105 训练 / 195 验证**，因此文档中的"1 105 / 195 / 520"是**运行时口径**，与磁盘目录数（1 300 / 520）并不矛盾。下载完整数据后重跑 `tools/build_subset.py` 即可复现子集，也可改参数扩充类别。
 - **知识库**：由团队对照《中华人民共和国药典》（2020 年版一部）各品性状项整理，仅作教学辅助，**不用于临床或检验决策**。
 - 仓库不收录第三方数据集原件，仅保留 13 类子集与索引；代码采用 MIT 许可（第三方组件遵循各自许可：PyTorch BSD-3、ONNX Runtime MIT、Streamlit Apache-2.0、OpenCV Apache-2.0 等）。
 
@@ -212,7 +212,9 @@ python tools/smoke_test.py          # 端到端冒烟：每个类别取1张图�
 ruff check src tests tools          # 静态检查（全部通过）
 ```
 
-`tools/verify_onnx.py` 实测输出（门禁 PASS）：n=520、Top-1 0.9038、Top-3 0.9808、覆盖率 0.75、保留准确率 0.9744，与 `outputs/mbv3_large_pair/metrics.json` 完全一致；单张时延 P50 5.97 ms、P95 7.29 ms。
+`tools/verify_onnx.py` 实测输出（门禁 PASS）：n=520、Top-1 0.9038、Top-3 0.9808、覆盖率 0.75、保留准确率 0.9744，与 `outputs/mbv3_large_pair/metrics.json` 完全一致。
+
+单张时延（ONNX Runtime，CPU）**随机器与负载浮动**，不同次实测 P50 2.9–6.0 ms、P95 3.8–7.3 ms；申报材料中引用的 4.79 ms 是其中一次实测值。PyTorch 前向为 11.2 ms（见 `metrics.json` 的 `latency_ms_cpu_pytorch`）。因此对外表述统一为"**CPU 单张约 3–6 ms**"，不承诺固定值。
 
 ### 6.4 容器化与持续集成
 
